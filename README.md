@@ -57,14 +57,22 @@ For example:
 # settings.py
 
 MARKDOWNIFY = {
-  "default": {
-     "WHITELIST_TAGS": ["a", "p", "h1", ]
-  },
-
-  "alternative": {
-     "WHITELIST_TAGS": ["a", "p", ],
-     "MARKDOWN_EXTENSIONS": ["markdown.extensions.fenced_code", ]
-  }
+    "default": {
+        "WHITELIST_TAGS": [
+            "a",
+            "p",
+            "h1",
+        ]
+    },
+    "alternative": {
+        "WHITELIST_TAGS": [
+            "a",
+            "p",
+        ],
+        "MARKDOWN_EXTENSIONS": [
+            "markdown.extensions.fenced_code",
+        ],
+    },
 }
 ```
 

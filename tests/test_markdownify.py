@@ -13,12 +13,14 @@ class MarkdownifyTestCase(SimpleTestCase):
     @override_settings()
     def setUp(self):
         test_dir = Path(__file__).parent
-        self.input_text_default = (test_dir / 'input_text_default.md').read_text()
-        self.input_text_extensions = (test_dir / 'input_text_extensions.md').read_text()
-        self.input_text_bleach = (test_dir/ 'input_text_bleach.md').read_text()
-        self.input_text_strip = (test_dir/ 'input_text_strip.md').read_text()
-        self.input_text_linkify = (test_dir/ 'input_text_linkify.md').read_text()
-        self.input_text_alternative = (test_dir/ 'input_text_alternative.md').read_text()
+        self.input_text_default = (test_dir / "input_text_default.md").read_text()
+        self.input_text_extensions = (test_dir / "input_text_extensions.md").read_text()
+        self.input_text_bleach = (test_dir / "input_text_bleach.md").read_text()
+        self.input_text_strip = (test_dir / "input_text_strip.md").read_text()
+        self.input_text_linkify = (test_dir / "input_text_linkify.md").read_text()
+        self.input_text_alternative = (
+            test_dir / "input_text_alternative.md"
+        ).read_text()
 
     @override_settings()
     def test_default_settings(self):
@@ -75,13 +77,28 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set some settings
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['p', 'a', ],
-                "WHITELIST_ATTRS": ['href', 'style', ],
-                "WHITELIST_STYLES": ['color', 'font-weight', 'border', ],
-                "WHITELIST_PROTOCOLS": ['http', 'ftp', ],
-                "MARKDOWN_EXTENSIONS": ['markdown.extensions.extra', ],
+                "WHITELIST_TAGS": [
+                    "p",
+                    "a",
+                ],
+                "WHITELIST_ATTRS": [
+                    "href",
+                    "style",
+                ],
+                "WHITELIST_STYLES": [
+                    "color",
+                    "font-weight",
+                    "border",
+                ],
+                "WHITELIST_PROTOCOLS": [
+                    "http",
+                    "ftp",
+                ],
+                "MARKDOWN_EXTENSIONS": [
+                    "markdown.extensions.extra",
+                ],
                 "STRIP": True,
-                "BLEACH": True
+                "BLEACH": True,
             }
         }
 
@@ -126,8 +143,13 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set default settings, and tags
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['p', 'pre', ],  # Some defaults
-                "MARKDOWN_EXTENSIONS": ['markdown.extensions.fenced_code', ]  # Enable an included extension
+                "WHITELIST_TAGS": [
+                    "p",
+                    "pre",
+                ],  # Some defaults
+                "MARKDOWN_EXTENSIONS": [
+                    "markdown.extensions.fenced_code",
+                ],  # Enable an included extension
             }
         }
 
@@ -166,14 +188,18 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set default settings, and tags
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['p', 'pre', 'code'],
-                "WHITELIST_ATTRS": ['class', ],
-                "MARKDOWN_EXTENSIONS": ['fenced_code', ],  # Enable an included extension
+                "WHITELIST_TAGS": ["p", "pre", "code"],
+                "WHITELIST_ATTRS": [
+                    "class",
+                ],
+                "MARKDOWN_EXTENSIONS": [
+                    "fenced_code",
+                ],  # Enable an included extension
                 "MARKDOWN_EXTENSION_CONFIGS": {
                     "fenced_code": {
                         "lang_prefix": "test-"  # Change default setting from 'language-' to 'test-'
                     }
-                }
+                },
             }
         }
 
@@ -203,11 +229,7 @@ class MarkdownifyTestCase(SimpleTestCase):
         del settings.MARKDOWNIFY
 
         # With bleach (and default settings)
-        settings.MARKDOWNIFY = {
-            "default": {
-                "BLEACH": True
-            }
-        }
+        settings.MARKDOWNIFY = {"default": {"BLEACH": True}}
 
         output = markdownify(self.input_text_bleach)
         expected_output = """
@@ -243,8 +265,11 @@ class MarkdownifyTestCase(SimpleTestCase):
         settings.MARKDOWNIFY = {
             "default": {
                 "BLEACH": True,
-                "WHITELIST_TAGS": ["h1", "p", ],
-                "STRIP": True
+                "WHITELIST_TAGS": [
+                    "h1",
+                    "p",
+                ],
+                "STRIP": True,
             }
         }
 
@@ -277,11 +302,17 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set some settings
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['h1', 'p', 'a', ],
-                "WHITELIST_ATTRS": ['href', ],
+                "WHITELIST_TAGS": [
+                    "h1",
+                    "p",
+                    "a",
+                ],
+                "WHITELIST_ATTRS": [
+                    "href",
+                ],
                 "LINKIFY_TEXT": {
                     "PARSE_URLS": True,
-                }
+                },
             }
         }
 
@@ -309,11 +340,15 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set some settings, turn off linkify completely
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['h1', 'p', 'a', ],
-                "WHITELIST_ATTRS": ['href', ],
-                "LINKIFY_TEXT": {
-                    "PARSE_URLS": False
-                }
+                "WHITELIST_TAGS": [
+                    "h1",
+                    "p",
+                    "a",
+                ],
+                "WHITELIST_ATTRS": [
+                    "href",
+                ],
+                "LINKIFY_TEXT": {"PARSE_URLS": False},
             }
         }
 
@@ -341,12 +376,15 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set some settings
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['h1', 'p', 'a', ],
-                "WHITELIST_ATTRS": ['href', ],
-                "LINKIFY_TEXT": {
-                    "PARSE_URLS": True,
-                    "PARSE_EMAIL": True
-                }
+                "WHITELIST_TAGS": [
+                    "h1",
+                    "p",
+                    "a",
+                ],
+                "WHITELIST_ATTRS": [
+                    "href",
+                ],
+                "LINKIFY_TEXT": {"PARSE_URLS": True, "PARSE_EMAIL": True},
             }
         }
         output = markdownify(self.input_text_linkify)
@@ -374,15 +412,22 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set alternative settings
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['h1', 'p', ]
+                "WHITELIST_TAGS": [
+                    "h1",
+                    "p",
+                ]
             },
             "alternative": {
-                "WHITELIST_TAGS": ['p', ]
-            }
+                "WHITELIST_TAGS": [
+                    "p",
+                ]
+            },
         }
 
         output_default = markdownify(self.input_text_alternative)
-        output_alternative = markdownify(self.input_text_alternative, custom_settings="alternative")
+        output_alternative = markdownify(
+            self.input_text_alternative, custom_settings="alternative"
+        )
 
         self.assertNotEqual(output_default, output_alternative)
 
@@ -411,16 +456,15 @@ class MarkdownifyTestCase(SimpleTestCase):
         # Set some settings
         settings.MARKDOWNIFY = {
             "default": {
-                "WHITELIST_TAGS": ['h1', ],
+                "WHITELIST_TAGS": [
+                    "h1",
+                ],
             }
         }
 
         text = "# Some header \n## Some subheader\nLorem ipsum"
         out = Template(
-            "{% load markdownify %}"
-            "{% markdownify %}"
-            "{{ text }}"
-            "{% endmarkdownify %}"
+            "{% load markdownify %}{% markdownify %}{{ text }}{% endmarkdownify %}"
         ).render(Context({"text": text}))
 
         expected_output = """

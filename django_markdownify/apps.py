@@ -5,7 +5,7 @@ from django_markdownify.checks import settings_check
 
 
 class MarkdownifyConfig(AppConfig):
-    name = 'django_markdownify'
+    name = "django_markdownify"
 
     def ready(self):
         register(settings_check)
