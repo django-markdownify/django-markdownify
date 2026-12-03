@@ -4,6 +4,7 @@ dynamic = ["version"]
 authors = [
 	{ name="Erwin Matijsen", email="erwin@erwinmatijsen.nl" },
 	{ name="Ruurd Moelker" },
+	{ name="François Freitag", email="django-markdownify@franek.fr"}
 ]
 license = "MIT"
 description = "Markdown template filter for Django."
