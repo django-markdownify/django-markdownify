@@ -31,21 +31,21 @@ from importlib.metadata import version as importlib_version
 extensions = []
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = ["_templates"]
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
 #
 # source_suffix = ['.rst', '.md']
-source_suffix = '.rst'
+source_suffix = ".rst"
 
 # The master toctree document.
-master_doc = 'index'
+master_doc = "index"
 
 # General information about the project.
-project = 'Markdownify'
-copyright = '2018, Erwin Matijsen'
-author = 'Erwin Matijsen'
+project = "Markdownify"
+copyright = "2018, Erwin Matijsen"
+author = "Erwin Matijsen"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -69,7 +69,7 @@ language = "en"
 exclude_patterns = []
 
 # The name of the Pygments (syntax highlighting) style to use.
-pygments_style = 'sphinx'
+pygments_style = "sphinx"
 
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = False
@@ -99,10 +99,10 @@ html_static_path = []
 # This is required for the alabaster theme
 # refs: http://alabaster.readthedocs.io/en/latest/installation.html#sidebars
 html_sidebars = {
-    '**': [
-        'globaltoc.html',
-        'relations.html',  # needs 'show_related': True theme option to display
-        'searchbox.html',
+    "**": [
+        "globaltoc.html",
+        "relations.html",  # needs 'show_related': True theme option to display
+        "searchbox.html",
     ]
 }
 
@@ -110,7 +110,7 @@ html_sidebars = {
 # -- Options for HTMLHelp output ------------------------------------------
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'Markdownifydoc'
+htmlhelp_basename = "Markdownifydoc"
 
 
 # -- Options for LaTeX output ---------------------------------------------
@@ -119,15 +119,12 @@ latex_elements = {
     # The paper size ('letterpaper' or 'a4paper').
     #
     # 'papersize': 'letterpaper',
-
     # The font size ('10pt', '11pt' or '12pt').
     #
     # 'pointsize': '10pt',
-
     # Additional stuff for the LaTeX preamble.
     #
     # 'preamble': '',
-
     # Latex figure (float) alignment
     #
     # 'figure_align': 'htbp',
@@ -137,8 +134,13 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'Markdownify.tex', 'Markdownify Documentation',
-     'Erwin Matijsen', 'manual'),
+    (
+        master_doc,
+        "Markdownify.tex",
+        "Markdownify Documentation",
+        "Erwin Matijsen",
+        "manual",
+    ),
 ]
 
 
@@ -147,8 +149,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'django_markdownify', 'Markdownify Documentation',
-     [author], 1)
+    (master_doc, "django_markdownify", "Markdownify Documentation", [author], 1)
 ]
 
 
@@ -158,7 +159,13 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'Markdownify', 'Markdownify Documentation',
-     author, 'Markdownify', 'A Django Markdown filter.',
-     'Miscellaneous'),
+    (
+        master_doc,
+        "Markdownify",
+        "Markdownify Documentation",
+        author,
+        "Markdownify",
+        "A Django Markdown filter.",
+        "Miscellaneous",
+    ),
 ]
